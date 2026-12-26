@@ -1,0 +1,1 @@
+# kognexia-aset
