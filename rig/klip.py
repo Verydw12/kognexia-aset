@@ -15,7 +15,8 @@ def baca(path):
         yield np.frombuffer(b,np.uint8).reshape(h,w,3)
 def kunci(im):   # -> warna premultiplied + alpha
     f=im.astype(np.float32); b,g,r=f[...,0],f[...,1],f[...,2]; m=np.maximum(r,b)
-    a=np.clip((110-(g-m))/80,0,1); f[...,1]=np.minimum(g,m+8)
+    a=np.clip((110-(g-m))/80,0,1)
+    a=cv2.erode(a,np.ones((2,2),np.uint8)); f[...,1]=np.minimum(g,m)   # kikis tepi dan buang pantulan hijau
     return np.dstack([f*a[...,None],a*255])
 bg=np.zeros((H,W,3),np.float32)
 for y in range(H): t=y/H; bg[y]=(92-40*t,45-25*t,48-22*t)
